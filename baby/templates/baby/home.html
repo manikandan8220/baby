@@ -1,0 +1,464 @@
+{% extends 'baby/base.html' %}
+
+{% block title %}Home | EarthBubs{% endblock %}
+
+{% block content %}
+
+
+
+  <!-- 🌟 Combined CSS -->
+  <style>
+    /* Global */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      padding: 0;
+    }
+    h2, h3, h4, h5 {
+      margin: 0;
+    }
+
+    /* Banner */
+    .banner {
+      position: relative;
+      text-align: left;
+      padding: 120px 80px;
+      background: {{ banner.background_color }};
+    }
+    .banner h1 { font-size: 3rem; font-weight: 700; color: #fff; margin-bottom: 20px; }
+    .banner p { font-size: 1.3rem; color: #fff; max-width: 600px; }
+    .banner img.baby { position: absolute; right: 50px; bottom: 0; width: 450px; height: auto; }
+    .banner img.rainbow { position: absolute; top: 0; right: 0; width: 80%; opacity: 0.7; }
+
+    /* Section Titles */
+    .section-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 15px; text-transform: uppercase; text-shadow: 1px 1px 3px rgba(0,0,0,0.1); }
+    .section-subtitle { font-size: 1.3rem; font-weight: 500; margin-bottom: 40px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+
+    /* Featured Categories */
+    .category-card { border-radius: 15px; overflow: hidden; transition: all 0.3s ease; background-color: #e6f7ff; }
+    .category-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+    .card-img-top-wrapper { padding: 15px; background: white; border-radius: 20px; }
+    .card-img-top { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; }
+    .card-body { background-color: #b3ecff; border-top: 3px solid #66d9ff; }
+    .card-title { color: #000; font-weight: 600; }
+
+    /* Trust Section */
+  
+   .trust-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .trust-text-box {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .trust-text-box:hover {
+    /* background-color: #b2ebf2; */
+    transform: scale(1.05);
+  }
+
+    /* Best Sellers / Featured Items */
+    .product-card {
+      background: #fff; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; position: relative; transition: 0.3s ease;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .new-badge { position: absolute; top: 0; left: 0; background: #00c3ff; color: #000; font-weight: 600; padding: 8px 18px; border-radius: 0 0 10px 0; }
+    .product-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid #eee; }
+    .bottom-card { background: #cbefff; padding: 20px; border-top: 1px solid #eee; border-radius: 0 0 20px 20px; position: relative; }
+    .bottom-card h5 { font-weight: 700; text-transform: capitalize; margin-bottom: 10px; }
+    .buy-btn { background: #00c3ff; color: #000; border: none; border-radius: 25px; padding: 8px 20px; font-weight: 600; position: absolute; right: 15px; top: 15px; transition: 0.3s; }
+    .buy-btn:hover { background: #009ac7; color: #fff; }
+    .stars { color: #fcd34d; margin-bottom: 8px; }
+    .price { font-size: 1.1rem; font-weight: 700; }
+    .mrp { text-decoration: line-through; color: #888; font-weight: 600; margin-right: 8px; }
+
+    .faq-container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #0099cc;
+      padding: 20px 0;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      font-size: 18px;
+      cursor: pointer;
+      color: #2a2a2a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 10px;
+      color: #444;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .faq-question.active + .faq-answer {
+      display: block;
+    }
+
+    .icon {
+      color: #0099cc;
+      font-size: 20px;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-question.active .icon {
+      transform: rotate(180deg);
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Banner -->
+  <section class="banner">
+    {% if banner.rainbow_image %}
+      <img src="{{ banner.rainbow_image.url }}" class="rainbow" alt="Rainbow" style="height: 400px;">
+    {% endif %}
+    <div>
+      <h1 style="color: #746c6c;">{{ banner.title }}</h1>
+      <p style="color: #746c6c;">{{ banner.subtitle }}</p>
+    </div>
+    {% if banner.baby_image %}
+      <img src="{{ banner.baby_image.url }}" class="baby" alt="Baby" >
+    {% endif %}
+  </section>
+
+
+
+<!-- Featured Categories -->
+
+
+<div class="text-center my-5">
+  <h2 class="fw-bold mb-2">Featured Categories</h2>
+  <p class="text-muted">Everything Your Baby Needs</p>
+</div>
+
+
+<!-- products -->
+
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    {% for cat in categories %}
+      <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4 d-flex justify-content-center">
+        
+        <div class="card text-center shadow-sm position-relative"
+             style="border-radius:20px; border:2px solid #b3e6f7; overflow:hidden; width:100%; max-width:300px; transition:transform 0.3s ease;">
+          
+          <!-- Image Section -->
+    
+          <div class="p-4 d-flex justify-content-center align-items-center bg-white">
+            <img src="{{ cat.image.url }}" 
+                alt="{{ cat.title }}" 
+                class="img-fluid rounded"
+                style="border-radius:15px; height:90px; width:auto; object-fit:contain;">
+          </div>
+
+          <!-- Curved Bottom Section -->
+          <div class="px-4 py-3 text-start position-relative"
+               style="background-color:#b3e6f7; border-top-left-radius:100px; border-top-right-radius:150px;">
+            <h5 class="fw-bold mb-0" style="font-size:1.05rem; color:#000;">{{ cat.title }}</h5>
+
+            <!-- Circle Arrow Button -->
+            <div class="position-absolute d-flex align-items-center justify-content-center"
+                 style="background-color:#00bcd4; color:#fff; width:38px; height:38px; border-radius:50%; right:15px; bottom:10px; font-size:1.1rem; font-weight:bold;">
+              ↗
+            </div>
+          </div>
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+
+  <!-- Products Grid -->
+
+
+  <div class="container my-5">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+      {% for p in products %}
+        <div class="col">
+          <div class="card shadow-sm h-100 text-center product-card">
+            <img src="{{ p.image.url }}" class="product-img" alt="{{ p.title }}">
+            <div class="bottom-card">
+              <h5>{{ p.title }}</h5>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+
+<!-- 🌟 Trust Section -->
+
+<section class="trust-section py-5">
+  <div class="container text-center mb-5">
+    <h2 class="fw-bold  mb-2" style="font-size:2rem;">Why Parents Trust Us</h2>
+    <p class="text-muted" style="font-size:1.1rem;">Designed with love. Backed by science.</p>
+  </div>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      {% for section in trust_sections %}
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4 d-flex justify-content-center">
+          <div class="trust-card text-center p-3 shadow-sm rounded-4"
+               style="transition:transform 0.3s ease; width:100%; max-width:180px; border: 1px solid wheat;" >
+            
+            {% if section.image %}
+              <img src="{{ section.image.url }}"
+                   alt="{{ section.title }}"
+                   class="img-fluid mb-3 rounded-4"
+                   style="max-height:120px; object-fit:contain;">
+            {% endif %}
+
+            <!-- 🔹 Text Box Only -->
+            <div class="trust-text-box p-2 mt-2 rounded-4  border border-info-subtle shadow-sm" style=" background-color: #4fc3dd;">
+              <h4 class="trust-card-title mb-1" style="font-size:1rem; font-weight:700; color:#121313;">
+                {{ section.title }}
+              </h4>
+              <p class="trust-card-subtitle mb-0" style="font-size:0.9rem; color:#080909;">
+                {{ section.subtitle }}
+              </p>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="text-center text-muted">No trust section data available.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+  <!-- Best Sellers / Featured Items -->
+
+
+<section class="best-sellers-section py-5">
+  <div class="container text-center mb-4">
+    <h2 class="fw-bold mb-2">Best Sellers</h2>
+    <p class="text-muted">Our most loved products</p>
+  </div>
+
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      {% for item in featured_items %}
+      <div class="col-md-4 col-sm-6 col-12 d-flex justify-content-center">
+        <div class="card position-relative shadow-sm"
+             style="border-radius:15px; overflow:hidden; width:90%; max-width:350px;">
+
+          <!-- NEW Badge -->
+          {% if item.is_new %}
+          <div class="position-absolute top-0 start-0 bg-info text-white px-3 py-1 fw-semibold rounded-end"
+               style="border-bottom-right-radius:10px; font-size:14px;">NEW</div>
+          {% endif %}
+
+          <!-- Product Image -->
+          <div class="p-3 text-center">
+            <img src="{{ item.image.url }}" alt="{{ item.title }}" class="img-fluid rounded"
+                 style="border-radius:10px; height:200px; object-fit:cover; width:50%;">
+          </div>
+
+          <!-- Bottom Section -->
+          <div class="px-3 py-3 text-start"
+               style="background-color:#c8ecfc; border-top-right-radius:250px; ">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="fw-bold mb-0" style="font-size:1.1rem;">{{ item.title }}</h5>
+              <button class="btn text-white fw-bold px-3 py-1"
+                      style="background-color:#00bcd4; border-radius:25px; font-size:0.9rem;">Buy</button>
+            </div>
+
+            <!-- Rating Stars -->
+            <div class="text-warning mb-1" style="font-size:1rem;">
+              {% for i in "12345"|make_list %}
+                {% if forloop.counter <= item.rating %}
+                  <span>★</span>
+                {% else %}
+                  <span style="color:#ddd;">★</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <!-- Prices -->
+            <p class="mb-0">
+              <span class="text-muted me-2" style="text-decoration:line-through;">MRP ₹{{ item.mrp }}</span>
+              <span class="fw-bold text-dark">Price ₹{{ item.price }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+
+  <div class="container mb-4 text-center">
+    <h2 class="section-title fw-bold mb-2">Trending Products</h2>
+    <p class="section-subtitle text-muted fs-5">Parent Favorites, Baby Approved</p>
+  </div>
+
+
+<!-- Featured Card Section -->
+
+
+<section class="featured-card-section py-5">
+  <div class="container">
+    {% for card in featured_cards %}
+      <div class="row align-items-center mb-5">
+        <!-- Left: Big Image -->
+        <div class="col-md-6 text-center">
+          <img src="{{ card.image.url }}" alt="{{ card.title }}" class="img-fluid rounded shadow">
+        </div>
+
+        <!-- Right: Title, Subtitle, Button -->
+        <div class="col-md-6">
+          <h2 class="fw-bold">{{ card.title }}</h2>
+          <p class="fs-5 text-muted">{{ card.subtitle }}</p>
+          <a href="{{ card.button_link|default:'#' }}" class="btn btn-primary btn-lg mt-3">
+            {{ card.button_text }}
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- Right Image Cards Section -->
+
+
+<section class="right-image-card-section py-5">
+  <div class="container">
+    {% for card in right_image_cards %}
+      <div class="row align-items-center mb-5">
+        <!-- Left: Title, Subtitle, Button -->
+        <div class="col-md-6">
+          <h2 class="fw-bold">{{ card.title }}</h2>
+          <p class="fs-5 text-muted">{{ card.subtitle }}</p>
+          <a href="{{ card.button_link|default:'#' }}" class="btn btn-primary btn-lg mt-3">
+            {{ card.button_text }}
+          </a>
+        </div>
+
+        <!-- Right: Big Image -->
+        <div class="col-md-6 text-center">
+          <img src="{{ card.image.url }}" alt="{{ card.title }}" class="img-fluid rounded shadow">
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+
+
+<!-- Promo Cards Section -->
+
+
+<section class="promo-card-section py-5">
+  <div class="container">
+    {% for card in promo_cards %}
+      <div class="row align-items-center mb-5">
+        <!-- Left: Big Image -->
+        <div class="col-md-6 text-center">
+          <img src="{{ card.image.url }}" alt="{{ card.title }}" class="img-fluid rounded shadow" width="700px" height="400px">
+        </div>
+
+        <!-- Right: Title, Subtitle, Button -->
+        <div class="col-md-6">
+          <h2 class="fw-bold">{{ card.title }}</h2>
+          <p class="fs-5 text-muted">{{ card.subtitle }}</p>
+          <a href="{{ card.button_link|default:'#' }}" class="btn btn-primary btn-lg mt-3">
+            {{ card.button_text }}
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+  <div class="container mb-4 text-center">
+    <h2 class="section-title fw-bold mb-2">Customer Testimonials</h2>
+    <p class="section-subtitle text-muted fs-5">Parent Favorites, Baby Approved</p>
+  </div>
+
+<!-- container -->
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    {% for container in containers %}
+      <div class="col-md-4 text-center mb-4 d-flex justify-content-center">
+        <div class="card shadow-sm h-100 p-4"
+             style="border:6px solid #b3e6f7; border-radius:40px; transform:rotate({% cycle '-2deg' '1.5deg' '-1deg' %}); transition:all 0.3s ease; width:90%;">
+
+          <div class="position-relative mx-auto" style="width:80px; height:80px;">
+            <img src="{{ container.image.url }}" alt="{{ container.name }}"
+                 class="rounded-circle img-fluid" style="width:80px; height:80px; object-fit:cover;">
+            <span class="position-absolute bottom-0 end-0 bg-warning text-white rounded-circle d-flex align-items-center justify-content-center"
+                  style="width:22px; height:22px; border:2px solid #fff; font-size:14px;">★</span>
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mt-3 mb-2">{{ container.name }}</h6>
+            <p class="text-muted mb-0" style="font-size:15px; line-height:1.6;">
+              "{{ container.subtitle }}"
+            </p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+ <div class="container mb-4 text-center">
+    <h2 class="section-title fw-bold mb-2">Frequently Asked Questions</h2>
+    <p class="section-subtitle text-muted fs-5">We're here to help – every step of the way</p>
+  </div>
+
+
+<!-- faq -->
+
+  <div class="faq-container">
+    {% for faq in faqs %}
+    <div class="faq-item">
+      <div class="faq-question">
+        {{ faq.question }}
+        <span class="icon">⌄</span>
+      </div>
+      <div class="faq-answer">{{ faq.answer }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <script>
+    const questions = document.querySelectorAll(".faq-question");
+    questions.forEach(q => {
+      q.addEventListener("click", () => {
+        q.classList.toggle("active");
+        const answer = q.nextElementSibling;
+        answer.style.display = answer.style.display === "block" ? "none" : "block";
+      });
+    });
+  </script>
+{% endblock %}

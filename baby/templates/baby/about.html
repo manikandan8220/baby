@@ -1,0 +1,60 @@
+{% extends 'baby/base.html' %}
+{% load static %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<!-- 🔹 About Page Section -->
+<div class="container my-5 py-3">
+  {% for about in about_sections %}
+  <div class="row align-items-center gy-4">
+
+    <!-- 🖼 Left Side: Image -->
+    <div class="col-md-6 text-center mb-3 mb-md-0">
+      {% if about.image %}
+        <img src="{{ about.image.url }}" 
+             alt="{{ about.title }}" 
+             class="img-fluid rounded shadow-lg w-100"
+             style="max-width:40%; border-radius:15px; object-fit:cover;">
+      {% endif %}
+    </div>
+
+    <!-- 📝 Right Side: Text -->
+    <div class="col-md-6 text-center text-md-start px-3">
+      <h1 class="fw-bold text-dark mb-3">{{ about.title }}</h1>
+
+      {% if about.subtitle %}
+        <h5 class="text-bold mb-3">{{ about.subtitle }}</h5>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+
+<!-- 🔹 Center Section -->
+<div class="container text-center my-5 py-4">
+  {% if center_section.title %}
+    <h2 class="fw-bold mb-4">{{ center_section.title }}</h2>
+  {% endif %}
+
+  <div class="col-md-8 col-lg-6 mx-auto text-start text-md-center">
+    {% if center_section.subtitle1 %}
+      <p class="text-secondary fw-semibold mb-2">{{ center_section.subtitle1 }}</p>
+    {% endif %}
+    {% if center_section.subtitle2 %}
+      <p class="text-secondary fw-semibold mb-2">{{ center_section.subtitle2 }}</p>
+    {% endif %}
+    {% if center_section.subtitle3 %}
+      <p class="text-secondary fw-semibold mb-2">{{ center_section.subtitle3 }}</p>
+    {% endif %}
+    {% if center_section.subtitle4 %}
+      <p class="text-secondary fw-semibold mb-2">{{ center_section.subtitle4 }}</p>
+    {% endif %}
+    {% if center_section.subtitle5 %}
+      <p class="text-secondary fw-semibold mb-2">{{ center_section.subtitle5 }}</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
